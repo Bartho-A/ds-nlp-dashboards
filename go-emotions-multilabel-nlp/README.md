@@ -31,8 +31,6 @@ Multi-label emotion classification of Reddit comments (28 emotions) for fine-gra
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/go-emotions-multilabel-nlp/requirements.txt
 jupyter lab Practice/go-emotions-multilabel-nlp/notebook.ipynb
 streamlit run Practice/go-emotions-multilabel-nlp/app.py

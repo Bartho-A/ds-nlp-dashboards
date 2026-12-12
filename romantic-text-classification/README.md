@@ -26,8 +26,6 @@ Classify romantic messages into intent/emotion categories (multi-class) to under
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/romantic-text-classification/requirements.txt
 jupyter lab Practice/romantic-text-classification/notebook.ipynb
 streamlit run Practice/romantic-text-classification/app.py

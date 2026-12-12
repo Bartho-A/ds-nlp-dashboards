@@ -28,7 +28,20 @@ def load():
 
 @st.cache_resource
 def load_model():
-    return joblib.load(ART/"model.joblib")
+    p = ART/"model.joblib"
+    if p.exists():
+        return joblib.load(p)
+    from sklearn.model_selection import train_test_split
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.pipeline import Pipeline
+    from sklearn.svm import LinearSVC
+    df = load().drop_duplicates().dropna(subset=['text','label'])
+    df['label']=df['label'].astype(int); df['text']=df['text'].astype(str).str.strip()
+    X=df['text']; y=df['label']
+    X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42,stratify=y)
+    model = Pipeline([('tfidf',TfidfVectorizer(ngram_range=(1,2), min_df=2, max_features=30000)),('m',LinearSVC(random_state=42, class_weight='balanced'))])
+    model.fit(X_train,y_train)
+    return model
 
 @st.cache_data
 def load_metrics():

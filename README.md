@@ -17,8 +17,6 @@ Each project folder contains:
 
 ## Run
 ```bash
-cd /path/to/Projects
-source .venv/bin/activate
 pip install -r ds-nlp-dashboards/<project>/requirements.txt
 
 jupyter lab ds-nlp-dashboards/<project>/notebook.ipynb

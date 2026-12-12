@@ -1,0 +1,14 @@
+{
+  "rows_raw": 207814,
+  "rows_unique": 58009,
+  "n_labels": 28,
+  "avg_labels_per_text": 2.850419762450654,
+  "model": "TFIDF+OneVsRestLogReg",
+  "threshold": 0.35,
+  "micro_f1": 0.44842290941162566,
+  "macro_f1": 0.3897177597058486,
+  "samples_f1": 0.4571081030145483,
+  "hamming_loss": 0.18673812396877384,
+  "n_train": 46407,
+  "n_test": 11602
+}
